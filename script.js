@@ -6,10 +6,9 @@
 const CONFIG = {
   name: 'Русская баня',
   address: 'г. Минск, ул. Будславская, 44',
-  phoneRaw: '+375447844480',
-  phoneDisplay: '+375 44 784-44-80',
-  viber: 'viber://chat?number=%2B375447844480',
-  whatsapp: 'https://wa.me/375447844480'
+  phoneRaw: '+375296440109',
+  phoneDisplay: '+375 29 644-01-09',
+  viber: 'viber://chat?number=%2B375296440109'
 };
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -201,9 +200,7 @@ function openSuccess(values) {
     .map(([term, value]) => `<div><dt>${escapeHtml(term)}</dt><dd>${escapeHtml(value)}</dd></div>`)
     .join('');
 
-  const whatsapp = $('#success-whatsapp');
   const viber = $('#success-viber');
-  whatsapp.setAttribute('href', `${CONFIG.whatsapp}?text=${encodeURIComponent(message)}`);
   viber.setAttribute('href', CONFIG.viber);
   viber.dataset.message = message;
 
@@ -437,7 +434,7 @@ function initReveals() {
       targets.push(node);
       return;
     }
-    if (node.matches('.features, .gallery, .tariffs, .reviews, .contacts, .faq, .booking, .extras')) {
+    if (node.matches('.features, .gallery, .tariffs, .contacts, .faq, .booking, .extras')) {
       Array.from(node.children).forEach((child, index) => {
         child.classList.add('reveal');
         child.style.setProperty('--reveal-delay', `${Math.min(index, 5) * 70}ms`);
